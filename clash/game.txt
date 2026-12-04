@@ -239,7 +239,6 @@ DOMAIN-SUFFIX,xenoblade.com,🎮 游戏服务
 DOMAIN-SUFFIX,xn--mts47c3w9b1qr.cn,🎮 游戏服务
 DOMAIN-SUFFIX,xn--mts47c3w9b1qr.net,🎮 游戏服务
 DOMAIN-SUFFIX,yoshisnewisland.com,🎮 游戏服务
-IP-CIDR,35.192.0.0/12,🎮 游戏服务,no-resolve
 DOMAIN-SUFFIX,battlebreakers.com,🎮 游戏服务
 DOMAIN-SUFFIX,eac-cdn.com,🎮 游戏服务
 DOMAIN-SUFFIX,easy.ac,🎮 游戏服务
