@@ -1,20 +1,80 @@
-DOMAIN-KEYWORD,apple-support.akadns.net,苹果服务（Apple）
-DOMAIN-KEYWORD,apple.com.akadns.net,苹果服务（Apple）
-DOMAIN-KEYWORD,apple.com.edgekey.net,苹果服务（Apple）
-DOMAIN-KEYWORD,buy.itunes.apple.com,苹果服务（Apple）
-DOMAIN-KEYWORD,smp-device,苹果服务（Apple）
-DOMAIN-KEYWORD,testflight,苹果服务（Apple）
-DOMAIN-KEYWORD,icloud.com.akadns.net,苹果服务（Apple）
-IP-CIDR,139.178.128.0/18,苹果服务（Apple）,no-resolve
-IP-CIDR,144.178.0.0/19,苹果服务（Apple）,no-resolve
-IP-CIDR,144.178.36.0/22,苹果服务（Apple）,no-resolve
-IP-CIDR,144.178.48.0/20,苹果服务（Apple）,no-resolve
-IP-CIDR,17.0.0.0/8,苹果服务（Apple）,no-resolve
-IP-CIDR,192.35.50.0/24,苹果服务（Apple）,no-resolve
-IP-CIDR,198.183.17.0/24,苹果服务（Apple）,no-resolve
-IP-CIDR,205.180.175.0/24,苹果服务（Apple）,no-resolve
-IP-CIDR,2403:300::/32,苹果服务（Apple）,no-resolve
-IP-CIDR,2620:149::/32,苹果服务（Apple）,no-resolve
-IP-CIDR,2a01:b740::/32,苹果服务（Apple）,no-resolve
-IP-CIDR,63.92.224.0/19,苹果服务（Apple）,no-resolve
-IP-CIDR,65.199.22.0/23,苹果服务（Apple）,no-resolve
+DOMAIN-KEYWORD,apple-support.akadns.net,🍎 苹果服务
+DOMAIN-KEYWORD,apple.com.akadns.net,🍎 苹果服务
+DOMAIN-KEYWORD,apple.com.edgekey.net,🍎 苹果服务
+DOMAIN-KEYWORD,buy.itunes.apple.com,🍎 苹果服务
+DOMAIN-KEYWORD,smp-device,🍎 苹果服务
+DOMAIN-KEYWORD,testflight,🍎 苹果服务
+DOMAIN-KEYWORD,icloud.com.akadns.net,🍎 苹果服务
+IP-CIDR,139.178.128.0/18,🍎 苹果服务,no-resolve
+IP-CIDR,144.178.0.0/19,🍎 苹果服务,no-resolve
+IP-CIDR,144.178.36.0/22,🍎 苹果服务,no-resolve
+IP-CIDR,144.178.48.0/20,🍎 苹果服务,no-resolve
+IP-CIDR,17.0.0.0/8,🍎 苹果服务,no-resolve
+IP-CIDR,192.35.50.0/24,🍎 苹果服务,no-resolve
+IP-CIDR,198.183.17.0/24,🍎 苹果服务,no-resolve
+IP-CIDR,205.180.175.0/24,🍎 苹果服务,no-resolve
+IP-CIDR,2403:300::/32,🍎 苹果服务,no-resolve
+IP-CIDR,2620:149::/32,🍎 苹果服务,no-resolve
+IP-CIDR,2a01:b740::/32,🍎 苹果服务,no-resolve
+IP-CIDR,63.92.224.0/19,🍎 苹果服务,no-resolve
+IP-CIDR,65.199.22.0/23,🍎 苹果服务,no-resolve
+DOMAIN-SUFFIX,apple-cloudkit.com,🍎 苹果服务
+DOMAIN-SUFFIX,apple-icloud.cn,🍎 苹果服务
+DOMAIN-SUFFIX,apple-livephotoskit.com,🍎 苹果服务
+DOMAIN-SUFFIX,appleicloud.cn,🍎 苹果服务
+DOMAIN-SUFFIX,applemx-icloud.com,🍎 苹果服务
+DOMAIN-SUFFIX,apzones.com,🍎 苹果服务
+DOMAIN-SUFFIX,cdn-apple.com,🍎 苹果服务
+DOMAIN-SUFFIX,gc.apple.com,🍎 苹果服务
+DOMAIN-SUFFIX,icloud-apple.cn,🍎 苹果服务
+DOMAIN-SUFFIX,icloud-content.com,🍎 苹果服务
+DOMAIN-SUFFIX,icloud-content.com.cn,🍎 苹果服务
+DOMAIN-SUFFIX,icloud-isupport.com,🍎 苹果服务
+DOMAIN-SUFFIX,icloud-sandbox.com,🍎 苹果服务
+DOMAIN-SUFFIX,icloud.apple.com,🍎 苹果服务
+DOMAIN-SUFFIX,icloud.ch,🍎 苹果服务
+DOMAIN-SUFFIX,icloud.cn,🍎 苹果服务
+DOMAIN-SUFFIX,icloud.com,🍎 苹果服务
+DOMAIN-SUFFIX,icloud.com.cn,🍎 苹果服务
+DOMAIN-SUFFIX,icloud.de,🍎 苹果服务
+DOMAIN-SUFFIX,icloud.ee,🍎 苹果服务
+DOMAIN-SUFFIX,icloud.fi,🍎 苹果服务
+DOMAIN-SUFFIX,icloud.fr,🍎 苹果服务
+DOMAIN-SUFFIX,icloud.hu,🍎 苹果服务
+DOMAIN-SUFFIX,icloud.ie,🍎 苹果服务
+DOMAIN-SUFFIX,icloud.is,🍎 苹果服务
+DOMAIN-SUFFIX,icloud.jp,🍎 苹果服务
+DOMAIN-SUFFIX,icloud.lv,🍎 苹果服务
+DOMAIN-SUFFIX,icloud.net.cn,🍎 苹果服务
+DOMAIN-SUFFIX,icloud.om,🍎 苹果服务
+DOMAIN-SUFFIX,icloud.org,🍎 苹果服务
+DOMAIN-SUFFIX,icloud.pt,🍎 苹果服务
+DOMAIN-SUFFIX,icloud.ro,🍎 苹果服务
+DOMAIN-SUFFIX,icloud.se,🍎 苹果服务
+DOMAIN-SUFFIX,icloud.si,🍎 苹果服务
+DOMAIN-SUFFIX,icloud.sk,🍎 苹果服务
+DOMAIN-SUFFIX,icloud.vn,🍎 苹果服务
+DOMAIN-SUFFIX,icloudads.net,🍎 苹果服务
+DOMAIN-SUFFIX,icloudapple.cn,🍎 苹果服务
+DOMAIN-SUFFIX,icloudbox.net,🍎 苹果服务
+DOMAIN-SUFFIX,icloudbrowser.net,🍎 苹果服务
+DOMAIN-SUFFIX,icloude.com,🍎 苹果服务
+DOMAIN-SUFFIX,icloudhome.com,🍎 苹果服务
+DOMAIN-SUFFIX,icloudmail.net,🍎 苹果服务
+DOMAIN-SUFFIX,icloudmusic.net,🍎 苹果服务
+DOMAIN-SUFFIX,icloudnet.net,🍎 苹果服务
+DOMAIN-SUFFIX,icloudo.com,🍎 苹果服务
+DOMAIN-SUFFIX,icloudo.de,🍎 苹果服务
+DOMAIN-SUFFIX,icloudo.net,🍎 苹果服务
+DOMAIN-SUFFIX,icloudos.de,🍎 苹果服务
+DOMAIN-SUFFIX,icloudos.net,🍎 苹果服务
+DOMAIN-SUFFIX,icloudpay.net,🍎 苹果服务
+DOMAIN-SUFFIX,icloudsecure.net,🍎 苹果服务
+DOMAIN-SUFFIX,icloudsetup.com,🍎 苹果服务
+DOMAIN-SUFFIX,ios-icloud.com,🍎 苹果服务
+DOMAIN-SUFFIX,iwork.apple.com,🍎 苹果服务
+DOMAIN-SUFFIX,me.com,🍎 苹果服务
+DOMAIN-SUFFIX,myicloud.net,🍎 苹果服务
+DOMAIN-SUFFIX,mylcloud.net,🍎 苹果服务
+DOMAIN-SUFFIX,www-cdn.icloud.com.akadns.net,🍎 苹果服务
+DOMAIN-SUFFIX,wwwicloud.com,🍎 苹果服务
