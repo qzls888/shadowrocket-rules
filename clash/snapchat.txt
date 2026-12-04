@@ -1,0 +1,6 @@
+DOMAIN-SUFFIX,sc-cdn.net,阅后即焚（Snapchat）
+DOMAIN-SUFFIX,snap-dev.net,阅后即焚（Snapchat）
+DOMAIN-SUFFIX,snap.com,阅后即焚（Snapchat）
+DOMAIN-SUFFIX,snapads.com,阅后即焚（Snapchat）
+DOMAIN-SUFFIX,snapchat.com,阅后即焚（Snapchat）
+DOMAIN-SUFFIX,snapkit.co,阅后即焚（Snapchat）

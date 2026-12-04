@@ -1,0 +1,4 @@
+DOMAIN-SUFFIX,cdninstagram.com,照片墙（Instagram）
+DOMAIN-SUFFIX,instagr.am,照片墙（Instagram）
+DOMAIN-SUFFIX,instagram.com,照片墙（Instagram）
+DOMAIN-KEYWORD,instagram,照片墙（Instagram）
