@@ -1,0 +1,65 @@
+# NAME: CryptoExchange
+# AUTHOR: qzls888
+# DESCRIPTION: 主流虚拟货币交易所主站与 API / 交易域名（自建，2026-12-06）
+# 说明：每所只收主站 apex + 不在主站之下的 API 域名；同一主站下的 api / app / stream 等子域
+#   由 DOMAIN-SUFFIX 覆盖，不再逐条列出。行情站 CoinMarketCap / CoinGecko 放在本组末尾，
+#   原因是看行情与交易通常走同一节点、避免 IP 地区来回跳；如只要严格的交易所域名，
+#   可把最后两行移到国际网站组。
+# TOTAL: 25
+
+# > Binance 币安
+DOMAIN-SUFFIX,binance.com
+DOMAIN-SUFFIX,binance.us
+DOMAIN-SUFFIX,binance.vision
+
+# > OKX（okex.com 为旧域名，现跳转至 okx.com）
+DOMAIN-SUFFIX,okx.com
+DOMAIN-SUFFIX,okex.com
+
+# > Coinbase
+DOMAIN-SUFFIX,coinbase.com
+
+# > Kraken
+DOMAIN-SUFFIX,kraken.com
+
+# > Bybit（bytick.com 为官方备用 API 域名）
+DOMAIN-SUFFIX,bybit.com
+DOMAIN-SUFFIX,bytick.com
+
+# > HTX / 火币（主站 htx.com；现货 API 仍在 huobi.pro，合约 API 在 hbdm.com）
+DOMAIN-SUFFIX,htx.com
+DOMAIN-SUFFIX,huobi.pro
+DOMAIN-SUFFIX,hbdm.com
+DOMAIN-SUFFIX,huobi.com
+
+# > Gate.io（主站 gate.io；API 在 gateio.ws）
+DOMAIN-SUFFIX,gate.io
+DOMAIN-SUFFIX,gateio.ws
+
+# > KuCoin
+DOMAIN-SUFFIX,kucoin.com
+
+# > Bitfinex
+DOMAIN-SUFFIX,bitfinex.com
+
+# > Bitstamp（API 在 www.bitstamp.net/api/v2，与主站同域）
+DOMAIN-SUFFIX,bitstamp.net
+
+# > Gemini
+DOMAIN-SUFFIX,gemini.com
+
+# > Bitget
+DOMAIN-SUFFIX,bitget.com
+
+# > MEXC（现货与合约 API 均已迁至 api.mexc.com，旧 contract.mexc.com 已退役）
+DOMAIN-SUFFIX,mexc.com
+
+# > Crypto.com
+DOMAIN-SUFFIX,crypto.com
+
+# > Deribit（API 在 www.deribit.com/api/v2，与主站同域）
+DOMAIN-SUFFIX,deribit.com
+
+# > 行情站（非交易所，见文件头说明）
+DOMAIN-SUFFIX,coinmarketcap.com
+DOMAIN-SUFFIX,coingecko.com
