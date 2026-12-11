@@ -1,0 +1,33 @@
+#!name=Spotify 去广告
+#!desc=去掉 Spotify App 里的广告（广告接口、广告域名、启动弹窗、会员推销、首页/搜索/滚动页推广段）。只去广告，不解锁会员。需开启 MITM 并信任证书。
+#!author=D·S
+#!homepage=https://yyds556.cc.cd/2026/12/04/shadowrocket-mokuai-jingxuan/
+
+[Rule]
+AND,((DOMAIN-SUFFIX,spotify.com),(PROTOCOL,QUIC)),REJECT
+DOMAIN,aet.spotify.com,REJECT
+DOMAIN,ads.spotify.com,REJECT
+DOMAIN,ads-fa.spotify.com,REJECT
+DOMAIN,ads-akp.spotify.com,REJECT
+DOMAIN,ads-us.spotify.com,REJECT
+DOMAIN,ads-uk.spotify.com,REJECT
+DOMAIN,ads-br.spotify.com,REJECT
+DOMAIN,ads-ca.spotify.com,REJECT
+DOMAIN,ads-jp.spotify.com,REJECT
+DOMAIN,ads-pt.spotify.com,REJECT
+DOMAIN,adeventtracker.spotify.com,REJECT
+DOMAIN,adgen.spotify.com,REJECT
+DOMAIN,adlab.spotify.com,REJECT
+DOMAIN,ad-proxy.spotify.com,REJECT
+DOMAIN,adsgtm.spotify.com,REJECT
+DOMAIN,ads-sp-lon.cdn.spotify.com,REJECT
+
+[URL Rewrite]
+^https:\/\/(spclient\.wg|.*-spclient)\.spotify\.com(:443)?\/pendragon - reject-dict
+^https:\/\/(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?\/(?:ads\/|ad-logic\/|[^?#]*\/ad-on-app-open|premium-marketing\/upsellOffer) - reject
+
+[Script]
+Spotify 去广告 = type=http-response,pattern=^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/(casita|browsita|scrollsita)\/,requires-body=true,binary-body-mode=true,timeout=10,script-path=https://cdn.jsdelivr.net/gh/qzls888/shadowrocket-rules@main/Spotify-AdBlock.js
+
+[MITM]
+hostname = %APPEND% spclient.wg.spotify.com, *spclient.spotify.com
