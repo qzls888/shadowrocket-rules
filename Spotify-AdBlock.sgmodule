@@ -1,0 +1,21 @@
+#!name=Spotify 去广告
+#!desc=去除 Spotify App 内的广告（首页、搜索、滚动页 + 广告接口），只去广告，不解锁会员。需开启 MITM。
+#!author=D·S
+#!homepage=https://yyds556.cc.cd/2026/12/04/shadowrocket-mokuai-jingxuan/
+
+[Rule]
+AND,((DOMAIN-SUFFIX,spotify.com),(PROTOCOL,QUIC)),REJECT
+DOMAIN,aet.spotify.com,REJECT
+
+[URL Rewrite]
+^https:\/\/(spclient\.wg|.*-spclient)\.spotify\.com(:443)?\/pendragon - reject-dict
+^https:\/\/(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?\/(?:ads\/|ad-logic\/|[^?#]*\/ad-on-app-open|premium-marketing\/upsellOffer) - reject
+
+[Script]
+Spotify gabo = type=http-request,pattern=^https:\/\/(.*-spclient\.spotify\.com(:443)?|spclient\.wg\.spotify\.com)\/gabo-receiver-service,script-path=https://raw.githubusercontent.com/Luzika0/shadow-block-ads/refs/heads/main/Spotify/spot-gabo.js,timeout=10
+Spotify search ads = type=http-response,pattern=^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/browsita\/v.\/browse,script-path=https://raw.githubusercontent.com/Luzika0/shadow-block-ads/refs/heads/main/Spotify/spot-NoSearchAd.js,requires-body=true,binary-body-mode=true,timeout=10
+Spotify home ads = type=http-response,pattern=^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/casita\/v.\/home\/,script-path=https://raw.githubusercontent.com/Luzika0/shadow-block-ads/refs/heads/main/Spotify/spot-NoHomeAd.js,requires-body=true,binary-body-mode=true,timeout=10
+Spotify scroll ads = type=http-response,pattern=^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/scrollsita\/v.\/scroll\/spotify,script-path=https://raw.githubusercontent.com/Luzika0/shadow-block-ads/refs/heads/main/Spotify/spot-NoScrollAd.js,requires-body=true,binary-body-mode=true,timeout=10
+
+[MITM]
+hostname = %APPEND% spclient.wg.spotify.com, *spclient.spotify.com

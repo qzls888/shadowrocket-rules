@@ -1,0 +1,8 @@
+DOMAIN-SUFFIX,redd.it,论坛社区（Reddit）
+DOMAIN-SUFFIX,reddit.com,论坛社区（Reddit）
+DOMAIN-SUFFIX,redditmail.com,论坛社区（Reddit）
+DOMAIN-SUFFIX,redditmedia.com,论坛社区（Reddit）
+DOMAIN-SUFFIX,redditstatic.com,论坛社区（Reddit）
+DOMAIN-SUFFIX,reddituploads.com,论坛社区（Reddit）
+DOMAIN-SUFFIX,reddituploads.com.cdn-cf.behance.net,论坛社区（Reddit）
+DOMAIN-SUFFIX,reddituploads.com.cdn-cf.dropbox.com,论坛社区（Reddit）
