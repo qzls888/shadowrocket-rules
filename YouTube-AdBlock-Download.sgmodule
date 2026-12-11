@@ -3,13 +3,15 @@
 #!author=Maasea
 #!homepage=https://github.com/Maasea/sgmodule
 #!icon = https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/YouTube.png
-# --- 怎么改开关（改完重装模块才生效）---
-# 所有的开关都在第 13 行改（那行叫 #!arguments），不要直接改下面的 argument 那行。
-# 改语言翻译：在第 13 行，把“字幕翻译语言:off”里的 off 换成 zh-CN，就是开；把 zh-CN 换回 off，就是关。（没字幕的视频翻不了）
-# 显示/屏蔽上传按钮：在第 13 行，把“屏蔽上传按钮:false”里的 false 换成 true，就是屏蔽（按钮不显示）；把 true 换回 false，就是显示。
-# 显示/屏蔽选段按钮：在第 13 行，把“屏蔽选段按钮:false”里的 false 换成 true，就是屏蔽；把 true 换回 false，就是显示。
-# 显示/屏蔽 Shorts 按钮：在第 13 行，把“屏蔽Shorts按钮:false”里的 false 换成 true，就是屏蔽；把 true 换回 false，就是显示。
+# --- 怎么改开关 ---
+# 方法一（改你自己手机上的值，最常用）：在小火箭里点开这个模块 → 编辑参数，直接改下面几个开关的值，改完就生效，不用重装。
+# 方法二（改文件里的默认值）：在第 15 行改（那行叫 #!arguments），不要直接改下面的 argument 那行，那行里是占位符。
+# 改语言翻译：在第 15 行，把“字幕翻译语言:off”里的 off 换成 zh-CN 就是开；把 zh-CN 换回 off 就是关。（没字幕的视频翻不了）
+# 显示/屏蔽上传按钮：在第 15 行，把“屏蔽上传按钮:false”里的 false 换成 true，就是屏蔽（按钮不显示）；把 true 换回 false，就是显示。
+# 显示/屏蔽选段按钮：在第 15 行，把“屏蔽选段按钮:false”里的 false 换成 true，就是屏蔽；把 true 换回 false，就是显示。
+# 显示/屏蔽 Shorts 按钮：在第 15 行，把“屏蔽Shorts按钮:false”里的 false 换成 true，就是屏蔽；把 true 换回 false，就是显示。
 # 调试模式：没有开和关，脚本根本不读它，改什么都没用。
+# 注意：方法二改的只是默认值，你在方法一里设好的值，重装也不会被盖掉；只有当我这边改了文件本身，你才需要点安装链接重装一次拿新文件。
 #!arguments=屏蔽上传按钮:false,屏蔽选段按钮:false,屏蔽Shorts按钮:false,字幕翻译语言:off,启用调试模式:false
 #!arguments-desc=- 屏蔽参数：[true, false] \n- 翻译参数：[语言代码, off] \n\n1. 语言代码遵循 Google Translate Languages Codes, 当填入 off 时关闭翻译 \n2. 调试模式在本脚本内无效，改了也没用
 # 去广告脚本来源：Maasea/sgmodule（Script/Youtube/youtube.response.js），Apache License 2.0
