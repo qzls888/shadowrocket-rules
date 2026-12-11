@@ -1,6 +1,7 @@
-// YouTube 去广告（自写脚本，v2）
-// 用途：MITM 解密 youtubei 接口后，改写 InnerTube 响应，删掉广告排期字段和信息流推广位。
-// 只删广告字段，不碰播放地址（streamingData）、视频信息、播放状态。
+// YouTube 去广告（自写脚本，v3）
+// 用途：MITM 解密 youtubei 接口后，改写 InnerTube 响应，删掉广告排期字段和信息流推广位，
+// 并打开画中画 / 后台播放开关。
+// 只改广告字段和播放能力开关，不碰播放地址（streamingData）、视频信息、播放状态。
 // 失败时原样放行（fail-open），绝不因为脚本出错导致视频打不开。
 //
 // 格式说明（2026-12-11 实测 + 公开资料，分清实测与推断）：
@@ -30,7 +31,30 @@
 //   再重建 context，会丢掉登录、visitorData、continuation 等信息，
 //   容易把个性化、翻页、播放搞坏，风险大于收益。
 // - SABR / 服务器端拼接广告（广告字节直接拼进媒体流）删字段去不掉，这是已知上限。
-// - guide / account/get_setting 不在本脚本覆盖内（未核实是否含广告字段）。
+// - v3 实测（本机 curl，2026-12-11）：guide（WEB 匿名）里确实有推广项——
+//   一条 guideEntryRenderer，标题就是 "YouTube Premium"，以及一个
+//   guideSigninPromoRenderer（登录推广，文案“登录即可给视频点赞……”）。
+//   account/get_setting（WEB 匿名）只有标题“设置”，没有任何设置项，
+//   因为没登录；登录后的设置里有没有会员推销项无法匿名验证，v3 对
+//   account 只做通用清理 + 同样的推广渲染器删除，是尽力而为。
+// - v3 实测（真实 IOS player JSON，status OK，2026-12-11 保存的样本）：
+//   playabilityStatus 里没有 backgroundPlayer / miniPlayer（Protobuf 式名字），
+//   只有 "miniplayer": {"miniplayerRenderer": {"playbackMode": "PLAYBACK_MODE_ALLOW",
+//   "enableStashedPlayback": false}}。所以 JSON 路的画中画要同时认三种写法：
+//   miniPlayer.miniPlayerRender（Protobuf 式 JSON 名）、旧名 pipAbility.piplayer、
+//   以及实测到的 miniplayer.miniplayerRenderer；后台播放则在 status 为 OK 时
+//   新建 backgroundPlayer.backgroundPlayerRender.active = true。
+//   这三处都是“存在才改 / 不存在就补后台那一项”，改不坏播放；
+//   但真机上是否生效仍需装上后验证（App 内“设置 → 后台播放 / 画中画”
+//   也要另行打开，脚本只改服务器返回的开关）。
+// - v3 的 Protobuf 画中画/后台字段号来自公开的 Protobuf 字段表：
+//   PlayabilityStatus 字段 21 = miniPlayer、字段 11 = backgroundPlayer；
+//   MiniPlayer 字段 151635310 = miniPlayerRender；
+//   BackgroundPlayer 字段 64657230 = backgroundPlayerRender；
+//   渲染器字段 1 = active（bool）。这些是 YouTube 协议本身的字段号，
+//   不是从任何第三方脚本里抄的代码；真机 Protobuf 里是否就是这组字段号
+//   没有抓包验证，所以 Protobuf 路只在 player / get_watch 请求上做，
+//   且任何一步解析失败都原样放行。
 
 var AD_RENDERER_KEYS = [
   "adSlotRenderer", "displayAdRenderer", "promotedVideoRenderer",
@@ -39,6 +63,11 @@ var AD_RENDERER_KEYS = [
   "adSlotLoggingData", "adLayoutLoggingData"
 ];
 var PLAYER_AD_FIELDS = ["adPlacements", "playerAds", "adSlots", "adBreakHeartbeatParams"];
+// v3：guide / account 里的推广渲染器（实测 guide 里出现 guideSigninPromoRenderer；
+// premiumPromoRenderer / upsellRenderer 是同类会员推销渲染器，按名删除，
+// 只在 guide / account 这类“配置页”语境下由 clean() 处理——
+// 它们出现在列表项里时整条删，出现在对象属性里时只删该属性，不动其他设置项）
+var PROMO_RENDERER_KEYS = ["guideSigninPromoRenderer", "premiumPromoRenderer", "upsellRenderer"];
 // 在 JSON 字符串值里出现即判定为广告点击/广告标记的信号（实测：正常条目里出现 0 次）
 var AD_CLICK_MARKERS = ["googleadservices.com", "pagead/aclk"];
 // Protobuf 里同样有效的信号：Protobuf 编码不含字段名，只有字段号和值，
@@ -138,6 +167,25 @@ function isFeedAd(item) {
     subtreeHasAdClick(item) || hasSponsoredBadge(item) || hasInFeedSlot(item);
 }
 
+// 列表项是不是 guide / account 里的推广项：
+// - 本身就是一个推广渲染器（guideSigninPromoRenderer 等）；
+// - 或是一条 guide 入口，标题就是 "YouTube Premium"（实测 guide 里的会员推销入口）。
+// 注意：YouTube TV / YouTube Music / YouTube Kids 这些产品入口标题不是 Premium，
+// 不会误删；正常设置项也没有这些渲染器键，不会误删。
+function isPromoItem(item) {
+  if (!item || typeof item !== "object") return false;
+  var keys = Object.keys(item);
+  for (var i = 0; i < keys.length; i++) {
+    if (PROMO_RENDERER_KEYS.indexOf(keys[i]) !== -1) return true;
+  }
+  var ge = item.guideEntryRenderer;
+  if (ge && typeof ge === "object") {
+    var ft = ge.formattedTitle;
+    if (ft && typeof ft === "object" && ft.simpleText === "YouTube Premium") return true;
+  }
+  return false;
+}
+
 // 子树里有没有正常视频（compactVideoRenderer / videoRenderer / compactVideoModel）。
 // 用途：区分“广告条目”和“包着广告+正常视频的容器”。
 // 实测结构：搜索结果是 sectionListRenderer.contents[0].itemSectionRenderer.contents，
@@ -169,6 +217,8 @@ function clean(obj) {
     var out = [];
     for (var i = 0; i < obj.length; i++) {
       var item = obj[i];
+      // 推广项（guide 里的登录推广、Premium 入口等）整条删掉
+      if (isPromoItem(item)) { JSON_CHANGED = true; continue; }
       // 是广告、且里面没有正常视频时才整条删掉；容器（包着正常视频的 section）只递归清理，不整条删
       if (isFeedAd(item) && !containsNormalVideo(item)) { JSON_CHANGED = true; continue; }
       out.push(clean(item));
@@ -181,6 +231,8 @@ function clean(obj) {
     for (var j = 0; j < keys.length; j++) {
       var k = keys[j];
       if (AD_RENDERER_KEYS.indexOf(k) !== -1) { JSON_CHANGED = true; continue; }
+      // 推广渲染器作为对象属性出现时只删该属性（不删整条设置）
+      if (PROMO_RENDERER_KEYS.indexOf(k) !== -1) { JSON_CHANGED = true; continue; }
       res[k] = clean(obj[k]);
     }
     return res;
@@ -194,6 +246,49 @@ function stripPlayerAds(playerObj) {
     var f = PLAYER_AD_FIELDS[i];
     if (Object.prototype.hasOwnProperty.call(playerObj, f)) { delete playerObj[f]; JSON_CHANGED = true; }
   }
+  // 广告追踪字段：播放统计里的 pagead 转化回传，有就删，没有也不报错
+  if (playerObj.playbackTracking && typeof playerObj.playbackTracking === "object" &&
+      Object.prototype.hasOwnProperty.call(playerObj.playbackTracking, "pageadViewthroughconversion")) {
+    delete playerObj.playbackTracking.pageadViewthroughconversion;
+    JSON_CHANGED = true;
+  }
+}
+
+// v3：打开画中画 + 后台播放开关（只改开关，不碰播放地址和播放状态）。
+// 只在 playabilityStatus.status 为 "OK" 时做；UNPLAYABLE / LOGIN_REQUIRED 等
+// 状态下不动，避免给一个播不了的视频伪造播放能力。
+// 三种画中画写法都认：miniPlayer.miniPlayerRender（Protobuf 式 JSON 名）、
+// 旧名 pipAbility.piplayer、实测到的 miniplayer.miniplayerRenderer；
+// 后台播放认 backgroundPlayer.backgroundPlayerRender（旧名 backgroundAbility），
+// 不存在时新建一个（active = true）。改完记 JSON_CHANGED，让调用方重新序列化。
+function enablePlayAbility(resp) {
+  if (!resp || typeof resp !== "object") return;
+  var ps = resp.playabilityStatus;
+  if (!ps || typeof ps !== "object") return;
+  if (ps.status && ps.status !== "OK") return;
+  var changed = false;
+  var pipRenders = [];
+  if (ps.miniPlayer && typeof ps.miniPlayer === "object" && ps.miniPlayer.miniPlayerRender) pipRenders.push(ps.miniPlayer.miniPlayerRender);
+  if (ps.pipAbility && typeof ps.pipAbility === "object" && ps.pipAbility.piplayer) pipRenders.push(ps.pipAbility.piplayer);
+  if (ps.miniplayer && typeof ps.miniplayer === "object" && ps.miniplayer.miniplayerRenderer) pipRenders.push(ps.miniplayer.miniplayerRenderer);
+  for (var i = 0; i < pipRenders.length; i++) {
+    var r = pipRenders[i];
+    if (r && typeof r === "object" && r.active !== true) { r.active = true; changed = true; }
+  }
+  var bg = ps.backgroundPlayer || ps.backgroundAbility;
+  if (bg && typeof bg === "object") {
+    var bgr = bg.backgroundPlayerRender || bg.backgroundPlayer;
+    if (bgr && typeof bgr === "object") {
+      if (bgr.active !== true) { bgr.active = true; changed = true; }
+    } else {
+      bg.backgroundPlayerRender = { active: true };
+      changed = true;
+    }
+  } else {
+    ps.backgroundPlayer = { backgroundPlayerRender: { active: true } };
+    changed = true;
+  }
+  if (changed) JSON_CHANGED = true;
 }
 
 function handleJson(body) {
@@ -203,6 +298,7 @@ function handleJson(body) {
     for (var i = 0; i < data.length; i++) {
       if (data[i] && typeof data[i] === "object" && data[i].playerResponse) {
         stripPlayerAds(data[i].playerResponse);
+        enablePlayAbility(data[i].playerResponse);
         data[i].playerResponse = clean(data[i].playerResponse);
       }
     }
@@ -210,9 +306,11 @@ function handleJson(body) {
   }
   if (data.playerResponse && typeof data.playerResponse === "object") {
     stripPlayerAds(data.playerResponse);
+    enablePlayAbility(data.playerResponse);
     data.playerResponse = clean(data.playerResponse);
   } else {
     stripPlayerAds(data);
+    enablePlayAbility(data);
   }
   data = clean(data);
   return JSON_CHANGED ? JSON.stringify(data) : null;
@@ -286,7 +384,12 @@ function fieldHasProtoAdMarker(valueBytes) {
 // 即使偶然解析成功也不会删东西（没删东西时保留原始字节，见下）。
 
 // 把一段字节解析成 Protobuf 字段表；解析失败直接抛错，调用方原样放行。
-function parseFields(b, start, end) {
+// maxFieldNo：字段号上限。通用广告过滤用 500（真实 YouTube 响应里顶层
+// 字段号都很小，超大字段号基本是字符串被误解析）；画中画/后台补丁用
+// 536870911，因为 MiniPlayer / BackgroundPlayer 的渲染器字段号本身就很大
+// （151635310 / 64657230），那是协议规定的字段号，不是异常值。
+function parseFields(b, start, end, maxFieldNo) {
+  if (maxFieldNo === undefined) maxFieldNo = 500;
   var fields = [];
   var pos = start;
   while (pos < end) {
@@ -295,7 +398,7 @@ function parseFields(b, start, end) {
     pos = tag.next;
     var fieldNo = tag.value >>> 3;
     var wireType = tag.value & 0x07;
-    if (fieldNo === 0 || fieldNo > 500) throw new Error("implausible field number " + fieldNo);
+    if (fieldNo === 0 || fieldNo > maxFieldNo) throw new Error("implausible field number " + fieldNo);
     var valueStart = pos;
     var valueEnd;
     if (wireType === 0) {
@@ -434,27 +537,196 @@ function handleProto(body) {
   return bytesToStr(res.bytes);
 }
 
+// ---------- Protobuf 路：画中画 / 后台播放（v3，仅 player / get_watch） ----------
+// 字段号见文件头注释（公开的 Protobuf 字段表）。
+// 做法：只在 player / get_watch 请求上做（字段号是按 player 消息类型定义的，
+// 用在 search / browse 消息上会改错字段，所以必须按 URL 区分；
+// main() 里用 isPlayerUrl 判断，URL 拿不到时不做）。
+// 任何一步解析失败都返回 null，调用方原样放行。
+
+function encodeFieldBytes(fieldNo, wireType, valueBytes) {
+  var tag = encodeVarint((fieldNo << 3) | wireType);
+  if (wireType === 2) {
+    var len = encodeVarint(valueBytes.length);
+    var out = new Uint8Array(tag.length + len.length + valueBytes.length);
+    out.set(tag, 0);
+    out.set(len, tag.length);
+    out.set(valueBytes, tag.length + len.length);
+    return out;
+  }
+  var out0 = new Uint8Array(tag.length + valueBytes.length);
+  out0.set(tag, 0);
+  out0.set(valueBytes, tag.length);
+  return out0;
+}
+
+function concatBytes(a, b) {
+  var o = new Uint8Array(a.length + b.length);
+  o.set(a, 0);
+  o.set(b, a.length);
+  return o;
+}
+
+// 按字段表重建一条消息：replacements[index] 是新值字节（wire2 是子消息字节，
+// wire0 是 varint 字节），没给的字段保留原始字节。解析失败抛错。
+function rebuildMessage(b, fields, replacements) {
+  var parts = [];
+  var total = 0;
+  for (var i = 0; i < fields.length; i++) {
+    var part;
+    if (replacements && replacements[i] !== undefined && replacements[i] !== null) {
+      part = encodeFieldBytes(fields[i].fieldNo, fields[i].wireType, replacements[i]);
+    } else {
+      part = b.slice(fields[i].rawStart, fields[i].rawEnd);
+    }
+    parts.push(part);
+    total += part.length;
+  }
+  var out = new Uint8Array(total);
+  var o = 0;
+  for (var p = 0; p < parts.length; p++) {
+    out.set(parts[p], o);
+    o += parts[p].length;
+  }
+  return out;
+}
+
+// 把一条消息里的指定 varint 字段设为 value；字段不存在就追加。解析失败抛错。
+function setVarintField(bytes, fieldNo, value) {
+  var fields = parseFields(bytes, 0, bytes.length, 536870911);
+  for (var i = 0; i < fields.length; i++) {
+    if (fields[i].fieldNo === fieldNo && fields[i].wireType === 0) {
+      var rep = {};
+      rep[i] = new Uint8Array(encodeVarint(value));
+      return rebuildMessage(bytes, fields, rep);
+    }
+  }
+  return concatBytes(bytes, encodeFieldBytes(fieldNo, 0, new Uint8Array(encodeVarint(value))));
+}
+
+// 补丁一个“能力”子消息（MiniPlayer / BackgroundPlayer）：
+// 在其中找 render 字段，把 render 里的字段 1（active）设为 1；
+// render 字段不存在就新建一个 {field1: 1} 的子消息追加进去。
+// 子消息解析失败返回 null。
+function patchRender(abilityBytes, renderFieldNo) {
+  var fields;
+  try {
+    fields = parseFields(abilityBytes, 0, abilityBytes.length, 536870911);
+  } catch (e) {
+    return null;
+  }
+  for (var i = 0; i < fields.length; i++) {
+    if (fields[i].fieldNo === renderFieldNo && fields[i].wireType === 2) {
+      var patched;
+      try {
+        patched = setVarintField(fields[i].value, 1, 1);
+      } catch (e) {
+        return null;
+      }
+      var rep = {};
+      rep[i] = patched;
+      return rebuildMessage(abilityBytes, fields, rep);
+    }
+  }
+  var render = setVarintField(new Uint8Array(0), 1, 1);
+  return concatBytes(abilityBytes, encodeFieldBytes(renderFieldNo, 2, render));
+}
+
+// 补丁顶层消息里的一个能力字段：找到就按 patchRender 改；
+// 找不到时，createIfMissing 为 true 才新建整个能力字段（后台播放），
+// 为 false 时返回 null（画中画：不存在就不补，避免凭空造一个结构）。
+// 解析失败抛错，由调用方原样放行。
+function patchAbility(bytes, abilityFieldNo, renderFieldNo, createIfMissing) {
+  var fields = parseFields(bytes, 0, bytes.length, 536870911);
+  for (var i = 0; i < fields.length; i++) {
+    if (fields[i].fieldNo === abilityFieldNo && fields[i].wireType === 2) {
+      var patchedAbility = patchRender(fields[i].value, renderFieldNo);
+      if (patchedAbility === null) return null;
+      var rep = {};
+      rep[i] = patchedAbility;
+      return rebuildMessage(bytes, fields, rep);
+    }
+  }
+  if (!createIfMissing) return null;
+  var render = setVarintField(new Uint8Array(0), 1, 1);
+  var abilityMsg = encodeFieldBytes(renderFieldNo, 2, render);
+  return concatBytes(bytes, encodeFieldBytes(abilityFieldNo, 2, abilityMsg));
+}
+
+function patchProtoPlayAbility(bytes) {
+  var out = bytes;
+  var changed = false;
+  try {
+    var pip = patchAbility(out, 21, 151635310, false);
+    if (pip !== null) { out = pip; changed = true; }
+  } catch (e) {
+    return null;
+  }
+  try {
+    var bg = patchAbility(out, 11, 64657230, true);
+    if (bg !== null) { out = bg; changed = true; }
+  } catch (e) {
+    return null;
+  }
+  return changed ? out : null;
+}
+
+function isPlayerUrl(url) {
+  return typeof url === "string" &&
+    (url.indexOf("/youtubei/v1/player") !== -1 || url.indexOf("/youtubei/v1/get_watch") !== -1);
+}
+
+function requestUrl() {
+  try {
+    return ($request && $request.url) || "";
+  } catch (e) {
+    return "";
+  }
+}
+
 function main() {
   var body = $response.body;
   if (!body) { $done({}); return; }
   try {
     var out = handleJson(body);
     if (out !== null) { $done({ body: out }); return; }
-    // JSON 解析成功、但一个广告字段都没删到：原样放行，不重新序列化
-    // （避免无谓改写响应体），也不再走 Protobuf 路（它本来就是 JSON）
+    // JSON 解析成功、但一个广告字段都没删到、画中画开关也没改到：
+    // 原样放行，不重新序列化（避免无谓改写响应体），
+    // 也不再走 Protobuf 路（它本来就是 JSON）
     $done({});
     return;
   } catch (e) {
     // 不是 JSON，往下走 Protobuf 路
   }
+  // Protobuf 路：先做通用广告过滤，再（只对 player / get_watch）做画中画/后台补丁。
+  // 两步都 fail-open：解析失败就保留当时的字节，原样放行。
+  var curBytes = null;
   try {
     var protoOut = handleProto(body);
-    if (protoOut !== null) {
-      $done({ body: protoOut });
+    curBytes = protoOut !== null ? strToBytes(protoOut) : strToBytes(body);
+  } catch (e) {
+    curBytes = strToBytes(body);
+  }
+  var patched = null;
+  if (isPlayerUrl(requestUrl())) {
+    try {
+      patched = patchProtoPlayAbility(curBytes);
+    } catch (e) {
+      patched = null;
+    }
+  }
+  if (patched !== null) {
+    $done({ body: bytesToStr(patched) });
+    return;
+  }
+  try {
+    // 只要广告过滤改过字节，就返回过滤后的结果；否则原样放行
+    if (curBytes.length !== strToBytes(body).length) {
+      $done({ body: bytesToStr(curBytes) });
       return;
     }
   } catch (e) {
-    // Protobuf 解析失败，原样放行
+    // 比较失败就原样放行
   }
   $done({});
 }

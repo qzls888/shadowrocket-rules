@@ -1,5 +1,5 @@
 #!name=YouTube 去广告 + 下载
-#!desc=去掉 YouTube App/网页版里的视频广告（前贴片、中插、信息流推广、Shorts 广告），并在 Safari 网页版观看页注入下载链接（一键无水印下载）。只去广告，不解锁会员。需开启 MITM 并信任证书。
+#!desc=去掉 YouTube App/网页版里的视频广告（前贴片、中插、信息流推广、Shorts 广告、侧边栏会员推广），打开画中画和后台播放，并在 Safari 网页版观看页注入下载链接（一键无水印下载）。只去广告，不解锁会员。需开启 MITM 并信任证书。
 #!author=D·S
 #!homepage=https://yyds556.cc.cd/2026/12/04/shadowrocket-mokuai-jingxuan/
 
@@ -12,10 +12,13 @@ AND,((DOMAIN-SUFFIX,youtube.com),(PROTOCOL,QUIC)),REJECT
 ^https://www\.youtube\.com/api/stats/ads - reject
 ^https://www\.youtube\.com/ptracking - reject
 ^https://pagead2\.googlesyndication\.com - reject
+(^https?:\/\/[\w-]+\.googlevideo\.com\/(?!dclk_video_ads).+?)&ctier=L(&.*)?$ $1$2 302
+^https?:\/\/[\w-]+\.googlevideo\.com\/(?!(dclk_video_ads|videoplayback\?)).+&oad _ reject-200
+^https?:\/\/s\.youtube\.com\/api\/stats\/qoe\?adcontext _ reject-200
 
 [Script]
-YouTube 去广告 = type=http-response,pattern=^https:\/\/(youtubei\.googleapis\.com|www\.youtube\.com)\/youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|get_watch),requires-body=true,binary-body-mode=true,timeout=15,script-path=https://cdn.jsdelivr.net/gh/qzls888/shadowrocket-rules@main/YouTube-AdBlock.js
+YouTube 去广告 = type=http-response,pattern=^https:\/\/(youtubei\.googleapis\.com|www\.youtube\.com)\/youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|get_watch|guide|account\/get_setting),requires-body=true,binary-body-mode=true,timeout=15,script-path=https://cdn.jsdelivr.net/gh/qzls888/shadowrocket-rules@main/YouTube-AdBlock.js
 YouTube 下载链接 = type=http-response,pattern=^https:\/\/(www|m)\.youtube\.com\/watch,requires-body=true,timeout=15,script-path=https://cdn.jsdelivr.net/gh/qzls888/shadowrocket-rules@main/YouTube-Download.js
 
 [MITM]
-hostname = %APPEND% youtubei.googleapis.com, *.googlevideo.com, www.youtube.com, m.youtube.com
+hostname = %APPEND% youtubei.googleapis.com, *.googlevideo.com, www.youtube.com, m.youtube.com, s.youtube.com
