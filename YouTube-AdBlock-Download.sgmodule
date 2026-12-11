@@ -19,7 +19,7 @@ AND,((DOMAIN,youtubei.googleapis.com), (PROTOCOL,UDP)),REJECT
 ^https?:\/\/s\.youtube\.com\/api\/stats\/qoe\?adcontext _ reject-200
 
 [Script]
-YouTube 去广告 = type=http-response,pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch),requires-body=1,max-size=-1,binary-body-mode=1,script-path=https://cdn.jsdelivr.net/gh/qzls888/shadowrocket-rules@main/YouTube-AdBlock-Maasea.js,argument=\"{\"captionLang\":\"off\",\"blockUpload\":true,\"blockImmersive\":true,\"blockShorts\":false,\"debug\":false}\"
+YouTube 去广告 = type=http-response,pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch),requires-body=1,max-size=-1,binary-body-mode=1,script-path=https://cdn.jsdelivr.net/gh/qzls888/shadowrocket-rules@main/YouTube-AdBlock-Maasea.js,argument=\"{\"captionLang\":\"off\",\"blockUpload\":false,\"blockImmersive\":false,\"blockShorts\":false,\"debug\":false}\"
 YouTube 下载链接 = type=http-response,pattern=^https:\/\/(www|m)\.youtube\.com\/watch,requires-body=true,timeout=15,script-path=https://cdn.jsdelivr.net/gh/qzls888/shadowrocket-rules@main/YouTube-Download.js
 
 [MITM]
