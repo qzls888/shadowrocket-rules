@@ -21,6 +21,7 @@ DOMAIN,ad.12306.cn,DIRECT,extended-matching,pre-matching
 DOMAIN,ads.12306.cn,REJECT,extended-matching,pre-matching
 # 知乎开屏：广告域名抢先拒绝 + 开屏接口 URL 拒绝（2026-12-13 根治）
 DOMAIN,sugar.zhihu.com,REJECT,extended-matching,pre-matching
+DOMAIN,news.ssp.qq.com,REJECT,extended-matching,pre-matching
 DOMAIN,appcloud2.in.zhihu.com,REJECT,extended-matching,pre-matching
 URL-REGEX,^https?:\/\/api\.zhihu\.com\/commercial_api\/(real_time_)?launch_v2,REJECT,extended-matching,pre-matching
 AND,((DOMAIN-SUFFIX,12306.cn),(PROTOCOL,UDP)),REJECT,pre-matching
