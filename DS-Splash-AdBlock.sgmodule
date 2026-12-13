@@ -21,6 +21,8 @@ DOMAIN,ad.12306.cn,DIRECT
 DOMAIN,ads.12306.cn,REJECT,extended-matching,pre-matching
 
 [URL Rewrite]
+# 12306 广告域名整站空响应
+^https?:\/\/ad\.12306\.cn\/ - reject-200
 # 10010.com
 ^https?:\/\/img\.client\.10010\.com\/homejingxuan12\/js\/(pubuliu|1homeView) - reject
 ^https?:\/\/m\.client\.10010\.com\/clientIndex\/api\/v1\/index\/queryIndexExclusiveOffers - reject
