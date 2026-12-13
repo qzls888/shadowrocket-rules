@@ -16,6 +16,9 @@ DOMAIN-SUFFIX,mobads.baidu.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,union.baidu.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,ad.10010.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,ad.mcloud.139.com,REJECT,extended-matching,pre-matching
+# 12306 开屏广告域名
+DOMAIN,ad.12306.cn,REJECT,extended-matching,pre-matching
+DOMAIN,ads.12306.cn,REJECT,extended-matching,pre-matching
 
 [URL Rewrite]
 # 10010.com
