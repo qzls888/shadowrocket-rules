@@ -1,5 +1,5 @@
 #!name=DS 开屏广告拦截（精简版）
-#!desc=主流 App 开屏接口拒绝 + 广告 SDK 域名拦截；无外部脚本，不解密银行支付域名。接口定位参考社区合版，规则由 D·S 重新整理维护。
+#!desc=主流 App 开屏接口拒绝 + 广告 SDK 域名拦截；脚本只处理 12306 广告接口，不解密银行支付域名。接口定位参考社区合版，规则由 D·S 重新整理维护。
 #!author=D·S
 
 [Rule]
@@ -17,12 +17,12 @@ DOMAIN-SUFFIX,union.baidu.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,ad.10010.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,ad.mcloud.139.com,REJECT,extended-matching,pre-matching
 # 12306 开屏：ad.12306.cn 直连后由脚本伪造空响应，ads 域名直接拒绝
-DOMAIN,ad.12306.cn,DIRECT
+DOMAIN,ad.12306.cn,DIRECT,extended-matching,pre-matching
 DOMAIN,ads.12306.cn,REJECT,extended-matching,pre-matching
+AND,((DOMAIN-SUFFIX,12306.cn),(PROTOCOL,UDP)),REJECT,pre-matching
+AND,((DOMAIN-SUFFIX,10086.cn),(PROTOCOL,UDP)),REJECT,pre-matching
 
 [URL Rewrite]
-# 12306 广告域名整站空响应
-^https?:\/\/ad\.12306\.cn\/ - reject-200
 # 10010.com
 ^https?:\/\/img\.client\.10010\.com\/homejingxuan12\/js\/(pubuliu|1homeView) - reject
 ^https?:\/\/m\.client\.10010\.com\/clientIndex\/api\/v1\/index\/queryIndexExclusiveOffers - reject
@@ -31,9 +31,6 @@ DOMAIN,ads.12306.cn,REJECT,extended-matching,pre-matching
 ^https?:\/\/m\.client\.10010\.com\/uniAdmsInterface\/(getHomePageAd|getWelcomeAd) - reject-200
 # 10086.cn
 ^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/init\/startInit - reject-200
-^https?:\/\/h\.app\.coc\.10086\.cn\/biz-orange\/DH\/popupWindow\/getDetail - reject-200
-^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/explorePage\/getAdverList - reject
-^https?:\/\/(client\.app\.coc|app)\.10086\.cn\/biz-orange\/DN\/emotionMarket - reject
 ^https?:\/\/gd\.10086\.cn\/gmccapp\/serv\/\?(?:[^#?&]+&)*servicename=GMCCAPP_704_002_001_001 - reject-200
 ^https?:\/\/gx\.10086\.cn\/zt-portal\/gxhzg\/portal\/app\/api\/v - reject-200
 ^https?:\/\/smsrebuild1\.mail\.10086\.cn\/together\/s - reject-200
@@ -376,6 +373,11 @@ https?:\/\/res\.xiaojukeji\.com\/resapi\/activity\/get(Ruled|Preload|PasMultiNot
 ^https?:\/\/adx\.zuoyebang\.com\/adxserver\/ - reject-200
 # zybang.com
 ^https?:\/\/syh\.zybang\.com\/com\/adx\/ - reject-200
+
+[Map Local]
+^https?:\/\/h\.app\.coc\.10086\.cn\/biz-orange\/DH\/popupWindow\/getDetail data-type=text data="{}" status-code=200
+^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/explorePage\/getAdverList data-type=text data="{}" status-code=200
+^https?:\/\/(client\.app\.coc|app)\.10086\.cn\/biz-orange\/DN\/emotionMarket data-type=text data="{}" status-code=200
 
 [Script]
 12306 = type=http-request, pattern=^https?:\/\/ad\.12306\.cn\/ad\/ser\/getAdList, script-path=https://raw.githubusercontent.com/qzls888/shadowrocket-rules/main/12306-AdBlock.js, requires-body=true, max-size=-1, timeout=60
