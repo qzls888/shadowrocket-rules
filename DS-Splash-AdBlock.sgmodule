@@ -1,0 +1,373 @@
+#!name=DS 开屏广告拦截（精简版）
+#!desc=主流 App 开屏接口拒绝 + 广告 SDK 域名拦截；无外部脚本，不解密银行支付域名。接口定位参考社区合版，规则由 D·S 重新整理维护。
+#!author=D·S
+
+[Rule]
+# 广告 SDK 域名（穿山甲/优量汇/快手/百度联盟），抢先匹配
+DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,gdt.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,ugdtimg.com,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,open.e.kuaishou.com,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,adkwai.com,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,ksapisrv.com,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,mobads.baidu.com,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,union.baidu.com,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,ad.10010.com,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,ad.mcloud.139.com,REJECT,extended-matching,pre-matching
+
+[URL Rewrite]
+# 10010.com
+^https?:\/\/img\.client\.10010\.com\/homejingxuan12\/js\/(pubuliu|1homeView) - reject
+^https?:\/\/m\.client\.10010\.com\/clientIndex\/api\/v1\/index\/queryIndexExclusiveOffers - reject
+^https?:\/\/m\.client\.10010\.com\/mobileService\/(activity|customer)\/(accountListData|get_client_adv|get_startadv) - reject-200
+^https?:\/\/m\.client\.10010\.com\/mobileserviceimportant\/customer\/querySmartServicekhd.htm - reject
+^https?:\/\/m\.client\.10010\.com\/uniAdmsInterface\/(getHomePageAd|getWelcomeAd) - reject-200
+# 10086.cn
+^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/init\/startInit - reject-200
+^https?:\/\/gd\.10086\.cn\/gmccapp\/serv\/\?(?:[^#?&]+&)*servicename=GMCCAPP_704_002_001_001 - reject-200
+^https?:\/\/gx\.10086\.cn\/zt-portal\/gxhzg\/portal\/app\/api\/v - reject-200
+^https?:\/\/smsrebuild1\.mail\.10086\.cn\/together\/s - reject-200
+^https?:\/\/wap\.js\.10086\.cn\/jsmccClient\/cd\/market_content\/api\/v\d\/market_content\.page\.query - reject-200
+https?:\/\/m\.sd\.10086\.cn\/zapi\/app_common\/homeWelcome\/welcome.do - reject-200
+# 10jqka.com.cn
+^https?:\/\/adm\.10jqka\.com\.cn\/interface\/ad\/recommend - reject-200
+^https?:\/\/ftapi\.10jqka\.com\.cn\/futgwapi\/api\/om\/v\d\/ad\/common\/transfer - reject-200
+# 139.com
+^https?:\/\/ad\.mcloud\.139\.com\/advertapi - reject-200
+^https?:\/\/ad\.mcloud\.139\.com\/advertapi\/adv-filter\/adv-filter\/AdInfoFilter\/getAdInfos$ - reject-200
+# 163.com
+^https?:\/\/appconf\.mail\.163\.com\/mmad\/get\.do - reject-200
+^https?:\/\/client\.mail\.163.com\/apptrack\/confinfo\/(searchMultiAds.do|showAds.do) - reject-200
+^https?:\/\/interface(\d)?\.music\.163\.com\/e?api\/comment\/feed\/inserted\/resources - reject-200
+^https?:\/\/interface(\d)?\.music\.163\.com\/e?api\/content\/activity\/music\/jar\/template\/list - reject-200
+^https?:\/\/interface(\d)?\.music\.163\.com\/e?api\/resource-exposure\/config - reject-200
+^https?:\/\/interface(\d)?\.music\.163\.com\/e?api\/sp\/flow\/popup\/query - reject-200
+^https?:\/\/interface(\d)?\.music\.163\.com\/e?api\/vipmall\/couponcfg\/get - reject-200
+^https?:\/\/interface(\d)?\.music\.163\.com\/w?eapi\/(resource-exposure\/)?activity - reject-200
+^https?:\/\/m\.you\.163\.com\/activity\/popWindow - reject-200
+^https?:\/\/support\.you\.163\.com\/xhr\/boot\/getBootMedia\.json - reject-200
+# 36kr.com
+^https?:\/\/gateway\.36kr\.com\/api\/adx\/ad\/show - reject-200
+# 58.com
+^https?:\/\/app\.58\.com\/api\/home\/(advertising|appadv) - reject-200
+# acfun.cn
+^https?:\/\/api-new\.app\.acfun\.cn\/rest\/app\/flash\/screen\/ - reject-200
+# amap.com
+^https?:\/\/.*\.amap\.com\/uploadimg\/\w+\.gif - reject-img
+^https?:\/\/.*\.amap\.com\/v\d\/ai_rec\/ - reject-dict
+^https?:\/\/.*\.amap\.com\/ws\/aos\/alimama\/splash_screen - reject-200
+^https?:\/\/.*\.amap\.com\/ws\/asa\/ads_attribution - reject
+^https?:\/\/.*\.amap\.com\/ws\/boss\/order_web\/\w{8}_information - reject-200
+^https?:\/\/.*\.amap\.com\/ws\/faas\/amap-navigation\/card-service-route-plan\? - reject-dict
+^https?:\/\/.*\.amap\.com\/ws\/shield\/scene\/recommend - reject-dict
+^https?:\/\/.*\.amap\.com\/ws\/valueadded\/weather - reject-dict
+# baicizhan.com
+^https?:\/\/notify\.baicizhan\.com\/rpc\/notify\/get_latest_notify - reject-200
+# baidu.com
+^https?:\/\/appwk\.baidu\.com\/xpage\/interface\/wknaad - reject-200
+^https?:\/\/mime\.baidu\.com\/v\d\/IosStart\/getStartInfo - reject-200
+^https?:\/\/mime\.baidu\.com\/v\d\/activity\/advertisement - reject-200
+^https?:\/\/mobads\.baidu\.com\/cpro\/ui\/mads.php - reject-200
+^https?:\/\/pan\.baidu\.com\/act\/api\/activityentry - reject-200
+^https?:\/\/pan\.baidu\.com\/act\/v\d\/(bchannel|welfare)\/list - reject-200
+^https?:\/\/pan\.baidu\.com\/api\/getconfig - reject-dict
+^https?:\/\/pan\.baidu\.com\/api\/getsyscfg - reject-dict
+^https?:\/\/pan\.baidu\.com\/rest\/.*\/pcs\/ad - reject-200
+^https?:\/\/pan\.baidu\.com\/rest\/2\.0\/pcs\/ad - reject-200
+^https?:\/\/tiebac\.baidu\.com\/c\/f\/ad\/getFeedAd - reject-200
+# cainiao.com
+^https?:\/\/[a-zA-Z0-9_.-]+\.cainiao\.com\/gw\/mtop\.cainiao\.app\.home\.v\d+\.bottom\.area - reject-200
+^https?:\/\/[a-zA-Z0-9_.-]+\.cainiao\.com\/gw\/mtop\.cainiao\.guoguo\.nbnetflow\.ads\.(?!.*_home) - reject-200
+^https?:\/\/[a-zA-Z0-9_.-]+\.cainiao\.com\/gw\/mtop\.cainiao\.guoguo\.nbnetflow\.ads\.mshow\.cn - reject-200
+^https?:\/\/[a-zA-Z0-9_.-]+\.cainiao\.com\/gw\/mtop\.cainiao\.nbcps\.presentation\.fetch\.cn - reject-200
+^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.guoguo\.nbnetflow\.ads\.(show|mshow)\.cn\/ - reject-200
+# chaoxing.com
+^https?:\/\/learn\.chaoxing\.com\/apis\/service\/appConfig - reject-200
+# chelaile.net.cn
+^https?:\/\/atrace\.chelaile\.net\.cn\/(wx_preloadAd|adAnalysis) - reject-200
+^https?:\/\/cdn\.web\.chelaile\.net\.cn\/info-flow\/index\.html - reject-200
+^https?:\/\/web\.chelaile\.net\.cn\/api\/operative_position\/infoflow - reject-200
+# cls.cn
+^https?:\/\/api3\.cls\.cn\/v1\/boot\/ad - reject-200
+# coolapk.com
+^https?:\/\/api\.coolapk\.com\/v6\/search\?.*type=hotSearch - reject-dict
+# csdn.net
+^https?:\/\/app-gw\.csdn\.net\/silkroad-api\/api\/v\d\/assemble\/list\/pub\/channel\/app_open_screen_ad - reject-200
+# ctrip.com
+^https?:\/\/m\.ctrip\.com\/restapi\/soa2\/\d+\/scjson\/tripAds - reject-200
+# dangdang.com
+^https?:\/\/api\.dangdang\.com\/mapi\d\/mobile\/init - reject-200
+^https?:\/\/e.dangdang.com\/media\/api.+\?(?:[^#?&]+&)*action=getDeviceStartPage - reject-200
+^https?:\/\/e\.dangdang\.com\/.+?getDeviceStartPage - reject-200
+^https?:\/\/mapi\.dangdang\.com\/index\.php\?(?:[^#?&]+&)*action=init - reject-200
+# douban.com
+^https?:\/\/api\.douban\.com\/b.*\/common_ads\?.* - reject-200
+^https?:\/\/api\.douban\.com\/v2\/app_ads\/splash - reject-200
+# douyucdn.cn
+^https?:\/\/rtbapi\.douyucdn\.cn\/japi\/sign\/app\/getinfo - reject-200
+# dxy.cn
+^https?:\/\/dq\.dxy\.cn\/api\.php\?(?:[^#?&]+&)*action=getpostbanners - reject-200
+# dxy.com
+^https?:\/\/mama\.dxy\.com\/api\/cms\/client\/popup-window\/list - reject-200
+# eastmoney.com
+^https?:\/\/[a-z]+\.eastmoney\.com\/infoService\/ - reject-200
+^https?:\/\/choicegw2.eastmoney.com\/ads\/userauth\/api\/Ad\/GetLaunchAd - reject
+^https?:\/\/emdcadvertise\.eastmoney\.com\/infoService\/v\d - reject-200
+^https?:\/\/emdcadvise\.eastmoney\.com\/infoAdviseService\/ - reject-200
+# elemecdn.com
+^https?:\/\/elemecdn.com\/.+\/sitemap - reject-200
+^https?:\/\/fuss10.elemecdn.com\/.+.mp4 - reject-200
+^https?:\/\/fuss10.elemecdn.com\/.+\/w\/640\/h\/\d{3,4} - reject-200
+^https?:\/\/fuss10.elemecdn.com\/.+\/w\/750\/h\/\d{3,4} - reject-200
+# freshippo.com
+^https?:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.render\.querysinglepage - reject-200
+# goofish.com
+^https?:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop.*splash\.ads - reject-200
+^https?:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop.idle.ad.expose - reject-200
+^https?:\/\/acs\.m\.goofish\.com\/gw\/mtop.*splash\.ads - reject-200
+# gotokeep.com
+^https?:\/\/api.gotokeep.com/cauchy/growth/init - reject-200
+^https?:\/\/api\.gotokeep\.com\/ads\/v\d\/ads\/preload - reject-200
+^https?:\/\/api\.gotokeep\.com\/anno\/v\d\/upgrade\/check - reject-200
+^https?:\/\/api\.gotokeep\.com\/guide-webapp\/v\d\/popup\/getPopUp - reject-200
+^https?:\/\/api\.gotokeep\.com\/kprime\/v\d\/popups\/primeGuide - reject-200
+^https?:\/\/api\.gotokeep\.com\/op-engine-webapp\/v\d\/ad - reject-200
+^https?:\/\/api\.gotokeep\.com\/running\/v\d\/home\/dialog - reject-200
+^https?:\/\/api\.gotokeep\.com\/search\/v\d\/default\/keyword\/list - reject-200
+^https?:\/\/api\.gotokeep\.com\/search\/v\d\/hotCourse\/list - reject-200
+^https?:\/\/api\.gotokeep\.com\/search\/v\d\/hotHashtag\/list - reject-200
+^https?:\/\/api\.gotokeep\.com\/search\/v\d\/hotword\/list - reject-200
+^https?:\/\/api\.gotokeep\.com\/training\/box\/config - reject-200
+^https?:\/\/kad\.gotokeep\.com\/op-engine-webapp\/v\d\/ad - reject-200
+# hilton.com.cn
+^https?:\/\/wcprd\.hilton\.com\.cn\/app-middleware\/graphql\?(?:[^#?&]+&)*type=splashAd - reject-200
+# homeinns.com
+^https?:\/\/app\.homeinns\.com\/api\/landing - reject-200
+# hoopchina.com.cn
+^https?:\/\/i1\.hoopchina\.com\.cn\/blogfile\/.+_\d{3}x\d{4} - reject-img
+^https?:\/\/i\d\.hoopchina\.com\.cn/blogfile\//d+\//d+\/BbsImg\.(?<=(big.(png|jpg)))$ - reject-img
+# hupu.com
+^https?:\/\/games\.mobileapi\.hupu\.com\/.+\/(search|interfaceAdMonitor|status|hupuBbsPm)/(hotkey|init|hupuBbsPm)\. - reject-img
+^https?:\/\/games\.mobileapi\.hupu\.com\/interfaceAdMonitor - reject-img
+^https?:\/\/goblin\.hupu\.com\/.+\/interfaceAd\/getOther - reject-200
+# ifanr.com
+^https?:\/\/sso.ifanr.com\/jiong\/IOS\/appso\/splash\/ - reject-200
+# ireader.com
+^https?:\/\/ih2\.ireader\.com\/zyapi\/bookstore\/ad - reject-200
+^https?:\/\/ih2\.ireader\.com\/zyapi\/self\/screen\/ad - reject-200
+^https?:\/\/ih2\.ireader\.com\/zycl\/api\/ad - reject-200
+# jd.com
+^https?:\/\/(bdsp-x|dsp-x)\.jd\.com\/adx\/ - reject-200
+^https?:\/\/api\.m\.jd\.com\/client\.action\?(?:[^#?&]+&)*functionId=(start|queryMaterialAdverts) - reject-200
+^https?:\/\/api\.m\.jd\.com\/client\.action\?(?:[^#?&]+&)*functionId=home_launchConfig - reject-200
+^https?:\/\/api\.smart\.jd\.com\/c\/service\/getLoadingLinks - reject-200
+^https?:\/\/jdread-api\.jd\.com\/jdread\/api\/channel\/module\/opens - reject-200
+^https?:\/\/jdread-api\.jd\.com\/jdread\/api\/popup - reject-200
+^https?:\/\/lop-proxy\.jd\.com\/queryAppHomePageMarketingRecommendRuleConfigInfo - reject-200
+^https?:\/\/ms\.jr\.jd\.com\/gw\/generic\/aladdin\/(new)?na\/m\/getLoadingPicture - reject-200
+# juneyaoair.com
+^https?:\/\/hoapp\.juneyaoair\.com\/data\/index\/getLoadPic - reject-200
+# kaola.com
+^https?:\/\/gw\.kaola\.com\/gw\/dgmobile\/newOpenAd - reject-200
+^https?:\/\/sp\.kaola\.com\/api\/openad - reject-200
+# ke.com
+^https?:\/\/apps\.api\.ke\.com\/config\/config\/(bootpage|getactivityconfig) - reject-200
+# kfc.com.cn
+^https?:\/\/res.kfc.com.cn\/advertisement\/ - reject-200
+# lofter.com
+^https?:\/\/ad\.lofter\.com\/.*yitou\/madr - reject-200
+# mcd.cn
+^https?:\/\/api\.mcd\.cn\/bff\/portal\/(richpop|home\/splash) - reject-200
+# meituan.com
+^https?:\/\/.*\.meituan\.com\/api\/v\d\/(openscreen\?(?:[^#?&]+&)*ad|appstatus\?(?:[^#?&]+&)*ad|loadInfo\?|startpicture) - reject-200
+^https?:\/\/peisongapi\.meituan\.com\/client\/getInitiateImage - reject-200
+# meituan.net
+^https?:\/\/(s3plus|flowplus)\.meituan\.net\/v\d\/\w+\/linglong\/\w+\.(gif|jpg|mp4) - reject-200
+^https?:\/\/img\.meituan\.net\/(adunion|display|midas)\/\w+\.(gif|jpg|jpg\.webp)$ - reject-200
+^https?:\/\/img\.meituan\.net\/(bizad|brandCpt)\/\w+\.(png|jpg) - reject-200
+^https?:\/\/p\d\.meituan\.net\/(bizad|wmbanner)\/\w+\.jpg - reject-200
+^https?:\/\/p\d\.meituan\.net\/movie\/\w+\.jpg\?(?:[^#?&]+&)*may_covertWebp - reject-200
+# mi.com
+^https?:\/\/api\.m\.mi\.com\/v1\/app\/start - reject-200
+^https?:\/\/home\.mi\.com\/cgi-op\/api\/v\d\/recommendation - reject-200
+^https?:\/\/info\.mina\.mi\.com\/advertise\/splash - reject-200
+^https?:\/\/shop-api\.retail\.mi\.com\/mtop\/navi\/skywheel\/mishop\/splash - reject-200
+^https?:\/\/shopapi\.io\.mi\.com\/mtop\/mf\/resource\/homePage\/pageConfig - reject-200
+# migu.cn
+^https?:\/\/app\.c\.nf\.migu\.cn\/.*column\/start(-)?up-pic - reject-200
+# miguvideo.com
+^https?:\/\/aikanvod\.miguvideo\.com\/video\/p\/i_adverseInterface\.jsp - reject-200
+# miyoushe.com
+^https?:\/\/bbs-api\.miyoushe\.com\/apihub\/api\/getAppSplash - reject-200
+# moji.com
+^https?:\/\/.*api\.moji\.com\/flycard\/flyCard - reject-200
+^https?:\/\/.*api\.moji\.com\/forum - reject-200
+^https?:\/\/.*api\.moji\.com\/json\/advertising_goods - reject-200
+^https?:\/\/.*api\.moji\.com\/shortvideo - reject-200
+^https?:\/\/.*api\.moji\.com\/user\/dynamic_v\d\/json\/someone_interest - reject-200
+# msn.com
+^https?:\/\/api\.msn\.com\/weather - reject-dict
+^https?:\/\/assets\.msn\.com\/service\/weather\/locations\/search - reject-dict
+# netease.com
+^https?:\/\/god\.gameyw\.netease\.com\/v\d\/ad\/serving\/app-start - reject-200
+# pconline.com.cn
+^https?:\/\/mrobot\.pconline\.com\.cn\/s-900\/onlineinfo\/cms\/launch - reject-200
+# peopleapp.com
+^https?:\/\/stat\.peopleapp\.com\/ - reject-200
+# pizzahut.com.cn
+^https?:\/\/res\.pizzahut\.com\.cn\/CRM\/phad\/apphome\/apphome - reject-200
+# qidian.com
+^https?:\/\/magev\d\.if\.qidian\.com\/argus\/api\/v\d\/client\/getsplashscreen - reject-200
+# qq.com
+^https?:\/\/(commontgw|comapi)\.reader\.qq\.com\/(common\/adV|com-ad\/config) - reject-200
+^https?:\/\/bgw\.xinyue\.qq\.com\/xyapi\.PageService\/GetIndexPopFlash - reject-200
+^https?:\/\/djcapp\.game\.qq\.com\/daoju\/igw\/main\/\?(?:[^#?&]+&)*_service=welink\.ad\.list - reject-200
+^https?:\/\/iphone\.ac\.qq\.com\/.*\/Support\/(getSystemConf|bootScreen) - reject-200
+^https?:\/\/mlol\.qt\.qq\.com\/go\/recommend\/(?!v) - reject-200
+^https?:\/\/r\.inews\.qq\.com\/(adsBlacklist|getFullScreenPic|getQQNewsRemoteConfig) - reject-200
+^https?:\/\/r\.inews\.qq\.com\/(getBannerAds|getNewsRemoteConfig|getSplash|searchHotCatList|upLoadLoc) - reject-200
+# qunar.com
+^https?:\/\/client\.qunar\.com\/pitcher-proxy\?(?:[^#?&]+&)*qrt=p_splashAd - reject-200
+# qweather.net
+^https?:\/\/hfapp-service\.qweather\.net\/.*\/ad\/ - reject-200
+# radio.cn
+^https?:\/\/ytmsout\.radio\.cn\/publish\/recScreen\/getLoadPage - reject-200
+# sf-express.com
+^https?:\/\/ccsp-egmas\.sf-express\.com\/cx-app-base\/base\/app\/appVersion\/detectionUpgrade - reject-200
+^https?:\/\/shopic\.sf-express\.com\/crm\/mobile\/common\/flashscreen - reject-200
+^https?:\/\/ucmp\.sf-express\.com\/proxy\/operation-platform\/info-flow-adver\/query$ - reject-200
+# sina.cn
+^https?:\/\/ad\.cj\.sina\.cn\/(osa\/adpreload|fax\/impress) - reject-200
+# smzdm.com
+^https?:\/\/haojia\.m\.smzdm\.com\/detail_modul\/other_modul - reject-200
+^https?:\/\/haojia\.m\.smzdm\.com\/detail_modul\/user_related_modul - reject-200
+^https?:\/\/haojia\.m\.smzdm\.com\/detail_modul\/wiki_related_modul - reject-200
+# suning.com
+^https?:\/\/mpcs\.suning\.com\/mpcs\/dm\/getDmInfo - reject-200
+# taobao.com
+^https?:\/\/[a-zA-Z0-9_.-]+\.taobao\.com\/gw\/mtop\.alimama\.abyss\.unionpage\.get - reject-200
+^https?:\/\/[a-zA-Z0-9_.-]+\.taobao\.com\/gw\/mtop\.cainiao\.adx\.flyad\.getad - reject-200
+^https?:\/\/[a-zA-Z0-9_.-]+\.taobao\.com\/gw\/mtop\.cainiao\.guoguo\.nbnetflow\.ads\. - reject-200
+^https?:\/\/[a-zA-Z0-9_.-]+\.taobao\.com\/gw\/mtop\.cainiao\.nbmensa\.research\.researchservice\.consultmerge - reject-200
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alibaba\.advertisementservice\.getadv\/ - reject-200
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alibaba\.aicloud\.splash - reject-200
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alibaba\.cbu\.app\.homepage\.startup - reject-200
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alibaba\.mos\.app\.homepage\.launch - reject-200
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alimama\.etao\.config\.query - reject-200
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.damai\.mec\.popup\.get - reject-200
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.damai\.wireless\.home\.welcome - reject-200
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.etao\.noah\.query.*etao_splash - reject-200
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.film\.mtopadvertiseapi\.queryadvertise\/ - reject-200
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.wdk\.render\.querysinglepage - reject-200
+^https?:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.fc\.resource\.tacdata\.get - reject-200
+^https?:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.wireless\.home\.splash\.awesome\.get - reject-200
+# thepaper.cn
+^https?:\/\/adpai\.thepaper\.cn\/.+&ad= - reject-200
+# tujia.com
+^https?:\/\/client\.tujia\.com\/bnbapp-node\/app\/portal\/getStartPictureAdvertising - reject-200
+# tuniu.com
+^https?:\/\/m\.tuniu\.com\/api\/operation\/splash\/ - reject-200
+# umetrip.com
+^https?:\/\/(discardrp|startup)\.umetrip\.com\/gateway\/api\/umetrip\/native - reject-200
+# wacaijizhang.com
+^https?:\/\/jz\.wacaijizhang\.com\/api\/banners\/newSplash - reject-200
+# weathercn.com
+^https?:\/\/[a-zA-Z0-9_-]+\.weathercn\.com\/(.*bypage|appindexicon) - reject-200
+# weibo.cn
+^https?:\/\/api\.weibo\.cn\/.*\/media_homelist - reject-200
+^https?:\/\/api\.weibo\.cn\/.*account\/recommend_interesttags - reject-dict
+^https?:\/\/api\.weibo\.cn\/.*discovery_home_bottom_getdotinfo - reject-dict
+^https?:\/\/api\.weibo\.cn\/.*finder\/searchbarchange - reject-200
+^https?:\/\/api\.weibo\.cn\/\d\/ad\/preload - reject-dict
+^https?:\/\/api\.weibo\.cn\/\d\/cardlist\?(?:[^#?&]+&)*v_f=.*Weibo_intl - reject-dict
+^https?:\/\/api\.weibo\.cn\/\d\/profile\/recommend_popuser - reject-dict
+^https?:\/\/api\.weibo\.cn\/\d\/push\/info - reject-200
+^https?:\/\/api\.weibo\.cn\/\d\/statuses\/container_positive - reject-200
+# weibo.com
+^https?:\/\/(preload-click|preload-impression)\.uve\.weibo\.com\/(interface\/wbpullad\/wbpullad_click\.php|wbapplua\/get_wbpullad_log\.lua) - reject
+^https?:\/\/sdkapp\.uve\.weibo\.com\/interface\/sdk\/sdkconfig\.php - reject
+# xiamenair.com
+^https?:\/\/mobileapi\.xiamenair\.com\/mobile-starter\/.+\/getStartAD - reject-200
+# xiaoheihe.cn
+^https?:\/\/api\.xiaoheihe\.cn\/.*get_ads_info - reject-200
+# xiaohongshu.com
+^https?:\/\/[a-z]+\.xiaohongshu\.com\/api\/gslb - reject-200
+^https?:\/\/[a-z]+\.xiaohongshu\.com\/api\/httpdns - reject-200
+^https?:\/\/[a-z]+\.xiaohongshu\.com\/api\/sns\/v\d+\/(tag\/)?ads - reject-200
+^https?:\/\/[a-z]+\.xiaohongshu\.com\/api\/sns\/v\d+\/guide\/home_guide - reject-200
+^https?:\/\/[a-z]+\.xiaohongshu\.com\/api\/sns\/v\d+\/search\/notes\/recommend_info\? - reject-200
+^https?:\/\/[a-z]+\.xiaohongshu\.com\/api\/sns\/v\d+\/system_service\/splash - reject-200
+^https?:\/\/[a-z]+\.xiaohongshu\.com\/api\/sns\/v\d+\/user\/teenager\/status - reject-200
+^https?:\/\/[a-z]+\.xiaohongshu\.com\/data\/native\/matrix_switches - reject-200
+^https?:\/\/[a-z]+\.xiaohongshu\.com\/v\d+\/stateReport - reject-200
+# xiaojukeji.com
+https?://res\.xiaojukeji\.com\/resapi\/activity\/mget - reject-200
+https?:\/\/res\.xiaojukeji\.com\/resapi\/activity\/get(Ruled|Preload|PasMultiNotices) - reject-200
+# xiaomi.com
+^https?:\/\/t1\.market\.xiaomi\.com\/thumbnail\/webp\/w1170q100\/ - reject-200
+# xiaoyuzhoufm.com
+^https?:\/\/api\.xiaoyuzhoufm\.com\/v\d\/category\/list-daily-suggestion - reject-200
+^https?:\/\/api\.xiaoyuzhoufm\.com\/v\d\/flash-screen\/list - reject-200
+^https?:\/\/api\.xiaoyuzhoufm\.com\/v\d\/search\/get-express - reject-200
+^https?:\/\/api\.xiaoyuzhoufm\.com\/v\d\/search\/get-preset - reject-200
+# xima.com
+^https?:\/\/(adse\.wsa|adse|adbehavior|xdcs-collector)\.xima.*\.com\/.* - reject
+^https?:\/\/.*\.xima.*\.com/mobile-user/minorProtection/pop - reject
+^https?:\/\/.*\.xima.*\.com\/(dog-portal\/checkOld|(child-mobile\/child|aged-mobile\/aged)\/mode\/query) - reject
+^https?:\/\/.*\.xima.*\.com\/(hub)?guideWord - reject
+^https?:\/\/.*\.xima.*\.com\/(hub\/)?hotWord - reject
+^https?:\/\/.*\.xima.*\.com\/(hub\/)?hotWordBillboard - reject
+^https?:\/\/.*\.xima.*\.com\/api\/v\d\/adRealTime - reject
+^https?:\/\/.*\.xima.*\.com\/butler-portal\/versionCheck - reject
+^https?:\/\/.*\.xima.*\.com\/chaos-notice-web\/v1\/message\/preview\/list - reject
+^https?:\/\/.*\.xima.*\.com\/collector\/xl\/v\d - reject
+^https?:\/\/.*\.xima.*\.com\/discovery-feed\/focus\/queryF - reject
+^https?:\/\/.*\.xima.*\.com\/discovery-feed\/isShowUserGiftPendant - reject
+^https?:\/\/.*\.xima.*\.com\/mobile-playpage\/view\/ - reject
+^https?:\/\/.*\.xima.*\.com\/mobile-user\/unread - reject
+^https?:\/\/.*\.xima.*\.com\/mobile\/discovery\/v\d\/location - reject
+^https?:\/\/.*\.xima.*\.com\/social-web\/bottomTabs\/dynamicEntrance\/status - reject
+^https?:\/\/.*\.xima.*\.com\/ting\/(loading|feed|home)? - reject
+^https?:\/\/gslb.*\.xima.*\.com\/ - reject
+# xmcdn.com
+^https?:\/\/.*\.xmcdn\.com\/\w{8}\/\w{4}-\w{16}\/.+gif$ - reject
+# yinxiang.com
+^https?:\/\/app\.yinxiang\.com\/ads\/ - reject-200
+# youdao.com
+^https?:\/\/cdke\.youdao\.com\/course3\/recommend\/dict\/startup - reject-200
+^https?:\/\/gorgon\.youdao\.com\/gorgon - reject-200
+# youku.com
+^https?:\/\/iyes\.youku\.com\/uts/v\d\/start - reject-200
+# zcool.com.cn
+^https?:\/\/api\.zcool\.com\.cn\/.*common\/open-screen - reject-200
+# zhihu.com
+^https?:\/\/api\.zhihu\.com\/(notifications\/v\d\/count) - reject-dict
+^https?:\/\/api\.zhihu\.com\/api\/v4\/ecom_data\/config - reject-dict
+^https?:\/\/api\.zhihu\.com\/bazaar\/float_window - reject-dict
+^https?:\/\/api\.zhihu\.com\/bazaar\/vip_tab\/header - reject-dict
+^https?:\/\/api\.zhihu\.com\/commercial_api - reject-dict
+^https?:\/\/api\.zhihu\.com\/commercial_api\/answer/\d+/bottom-v2 - reject-dict
+^https?:\/\/api\.zhihu\.com\/content-distribution-core\/sections\/ - reject-dict
+^https?:\/\/api\.zhihu\.com\/feed\/render\/revisit\/tag_config - reject-dict
+^https?:\/\/api\.zhihu\.com\/guide_center\/strategy - reject-dict
+^https?:\/\/api\.zhihu\.com\/me\/guides - reject-dict
+^https?:\/\/api\.zhihu\.com\/message-push\/event - reject-dict
+^https?:\/\/api\.zhihu\.com\/metrics\/report - reject-dict
+^https?:\/\/api\.zhihu\.com\/moments\/recent - reject-dict
+^https?:\/\/api\.zhihu\.com\/root\/window - reject-dict
+^https?:\/\/api\.zhihu\.com\/settings\/new\/notification - reject-dict
+# zhuanzhuan.com
+^https?:\/\/app\.zhuanzhuan\.com\/zzx\/transfer\/getConfigInfo - reject-200
+# ziroom.com
+^https?:\/\/ztoread\.ziroom\.com\/ymerApi\/v\d\/index\/open - reject-200
+# zol.com.cn
+^https?:\/\/apicloud\.zol\.com\.cn\/Article\/WapLaunchLogo - reject-200
+# zuoyebang.com
+^https?:\/\/adx\.zuoyebang\.com\/adxserver\/ - reject-200
+# zybang.com
+^https?:\/\/syh\.zybang\.com\/com\/adx\/ - reject-200
+
+[MITM]
+hostname = %APPEND% *.163.com, *.cainiao.com, *.eastmoney.com, *.goofish.com, *.hoopchina.com.cn, *.jd.com, *.meituan.net, *.qidian.com, *.qq.com, *.taobao.com, *.umetrip.com, *.weathercn.com, *.weibo.com, *.xiaohongshu.com, *.xima.com, acs-m.freshippo.com, acs.m.goofish.com, acs.m.taobao.com, ad.cj.sina.cn, ad.lofter.com, ad.mcloud.139.com, adm.10jqka.com.cn, adpai.thepaper.cn, adx.zuoyebang.com, aikanvod.miguvideo.com, amap.com, api-new.app.acfun.cn, api.coolapk.com, api.dangdang.com, api.douban.com, api.gotokeep.com, api.m.jd.com, api.m.mi.com, api.mcd.cn, api.moji.com, api.msn.com, api.smart.jd.com, api.weibo.cn, api.xiaoheihe.cn, api.xiaoyuzhoufm.com, api.zcool.com.cn, api.zhihu.com, api3.cls.cn, apicloud.zol.com.cn, app-gw.csdn.net, app.58.com, app.c.nf.migu.cn, app.homeinns.com, app.yinxiang.com, app.zhuanzhuan.com, appconf.mail.163.com, apps.api.ke.com, appwk.baidu.com, assets.msn.com, atrace.chelaile.net.cn, bbs-api.miyoushe.com, bgw.xinyue.qq.com, ccsp-egmas.sf-express.com, cdke.youdao.com, cdn.web.chelaile.net.cn, choicegw2.eastmoney.com, client.app.coc.10086.cn, client.mail.163.com, client.qunar.com, client.tujia.com, cn-acs.m.cainiao.com, djcapp.game.qq.com, dq.dxy.cn, e.dangdang.com, elemecdn.com, emdcadvertise.eastmoney.com, emdcadvise.eastmoney.com, ftapi.10jqka.com.cn, fuss10.elemecdn.com, games.mobileapi.hupu.com, gateway.36kr.com, gd.10086.cn, goblin.hupu.com, god.gameyw.netease.com, gorgon.youdao.com, gslb.xima.com, guide-acs.m.taobao.com, gw.kaola.com, gx.10086.cn, haojia.m.smzdm.com, hfapp-service.qweather.net, hoapp.juneyaoair.com, home.mi.com, i1.hoopchina.com.cn, ih2.ireader.com, img.client.10010.com, img.meituan.net, info.mina.mi.com, iphone.ac.qq.com, iyes.youku.com, jdread-api.jd.com, jz.wacaijizhang.com, kad.gotokeep.com, learn.chaoxing.com, lop-proxy.jd.com, m.client.10010.com, m.ctrip.com, m.sd.10086.cn, m.tuniu.com, m.you.163.com, mama.dxy.com, mapi.dangdang.com, meituan.com, mime.baidu.com, mlol.qt.qq.com, mobads.baidu.com, mobileapi.xiamenair.com, mpcs.suning.com, mrobot.pconline.com.cn, ms.jr.jd.com, notify.baicizhan.com, pan.baidu.com, peisongapi.meituan.com, r.inews.qq.com, res.kfc.com.cn, res.pizzahut.com.cn, res.xiaojukeji.com, rtbapi.douyucdn.cn, sdkapp.uve.weibo.com, shop-api.retail.mi.com, shopapi.io.mi.com, shopic.sf-express.com, smsrebuild1.mail.10086.cn, sp.kaola.com, sso.ifanr.com, stat.peopleapp.com, support.you.163.com, syh.zybang.com, t1.market.xiaomi.com, tiebac.baidu.com, ucmp.sf-express.com, wap.js.10086.cn, wcprd.hilton.com.cn, web.chelaile.net.cn, xima.com, xmcdn.com, ytmsout.radio.cn, ztoread.ziroom.com
