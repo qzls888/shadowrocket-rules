@@ -8,22 +8,14 @@
   } catch (e) {}
   var payload;
   if (placementNo === '0007') {
-    // 开屏位：返回无效素材 + 1 秒跳过，避免 App 等待超时
     payload = {
-      code: '00',
-      materialsList: [{ billMaterialsId: '0', filePath: 'ds-no-ad', creativeType: 1 }],
+      materialsList: [{ billMaterialsId: '255', filePath: 'h', creativeType: 1 }],
       advertParam: { skipTime: 1 }
     };
   } else if (placementNo === 'G0054') {
     payload = { code: '00', materialsList: [{}] };
   } else {
-    payload = { code: '00', message: '无广告返回', materialsList: [] };
+    payload = { code: '00', message: '无广告返回' };
   }
-  $done({
-    response: {
-      status: 200,
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    }
-  });
+  $done({ response: { body: JSON.stringify(payload) } });
 })();
