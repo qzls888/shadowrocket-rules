@@ -28,7 +28,6 @@ DOMAIN-SUFFIX,wx.qq.com,🇨🇳 国内直连
 DOMAIN-SUFFIX,wxapp.tc.qq.com,🇨🇳 国内直连
 DOMAIN-SUFFIX,wxs.qq.com,🇨🇳 国内直连
 DOMAIN-SUFFIX,yun-hl.3g.qq.com,🇨🇳 国内直连
-IP-ASN,132203,🇨🇳 国内直连,no-resolve
 DOMAIN,lf3-static.bytednsdoc.com,🇨🇳 国内直连
 DOMAIN,v5-dy-o-abtest.zjcdn.com,🇨🇳 国内直连
 DOMAIN-SUFFIX,amemv.com,🇨🇳 国内直连

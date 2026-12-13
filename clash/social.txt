@@ -582,7 +582,6 @@ IP-CIDR,54.162.243.80/32,📱 社交媒体,no-resolve
 IP-CIDR,54.173.34.141/32,📱 社交媒体,no-resolve
 IP-CIDR,54.235.23.242/32,📱 社交媒体,no-resolve
 IP-CIDR,54.93.124.31/32,📱 社交媒体,no-resolve
-IP-ASN,32934,📱 社交媒体,no-resolve
 DOMAIN,api.imem.app,📱 社交媒体
 DOMAIN,api.swiftgram.app,📱 社交媒体
 DOMAIN-SUFFIX,cdn-telegram.org,📱 社交媒体
@@ -618,11 +617,6 @@ IP-CIDR,2001:b28:f23f::/48,📱 社交媒体,no-resolve
 IP-CIDR,2a0a:f280::/29,📱 社交媒体,no-resolve
 IP-CIDR,5.28.192.0/18,📱 社交媒体,no-resolve
 IP-CIDR,91.108.0.0/16,📱 社交媒体,no-resolve
-IP-ASN,211157,📱 社交媒体,no-resolve
-IP-ASN,44907,📱 社交媒体,no-resolve
-IP-ASN,59930,📱 社交媒体,no-resolve
-IP-ASN,62014,📱 社交媒体,no-resolve
-IP-ASN,62041,📱 社交媒体,no-resolve
 DOMAIN-SUFFIX,ads-twitter.com,📱 社交媒体
 DOMAIN-SUFFIX,cms-twdigitalassets.com,📱 社交媒体
 DOMAIN-SUFFIX,grok.com,📱 社交媒体
